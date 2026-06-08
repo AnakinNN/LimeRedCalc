@@ -1,0 +1,451 @@
+document.addEventListener('DOMContentLoaded', () => {
+    // DOM Elements
+    const inputIndican = document.getElementById('input-indican');
+    const sliderIndican = document.getElementById('slider-indican');
+    const inputMultiplier = document.getElementById('input-multiplier');
+    const sliderMultiplier = document.getElementById('slider-multiplier');
+    
+    const outputValue = document.getElementById('output-value');
+    const gaugeFill = document.getElementById('gauge-fill');
+    
+    const btnSaveLog = document.getElementById('btn-save-log');
+    const btnClearHistory = document.getElementById('btn-clear-history');
+    const btnExportCsv = document.getElementById('btn-export-csv');
+    const historyActions = document.getElementById('history-actions');
+    const tbodyHistory = document.getElementById('tbody-history');
+    const historyEmptyState = document.getElementById('history-empty-state');
+    
+    const presetButtons = document.querySelectorAll('.preset-btn');
+    const btnThemeToggle = document.getElementById('btn-theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    
+    const btnLangToggle = document.getElementById('btn-lang-toggle');
+    
+    // Accordion Elements
+    const accordions = document.querySelectorAll('.accordion-item');
+
+    // Translation Dictionaries
+    const TRANSLATIONS = {
+        en: {
+            title: "Lime Red Calculator",
+            subtitle: "Determine lime usage from indican levels instantly",
+            "parameters-title": "Calculator Parameters",
+            "indican-label": "Indican Value",
+            "multiplier-label": "Multiplier",
+            "presets-label": "Quick Presets",
+            "preset-default": "Default (18.0 &times; 15)",
+            "preset-low": "Low (10.0 &times; 15)",
+            "preset-medium": "Medium (25.0 &times; 15)",
+            "preset-high": "High (40.0 &times; 20)",
+            "help-title": "How It Works & Explanation",
+            "help-calc-header": "Formula & Math",
+            "help-calc-p1": "This calculator performs a direct ratio calculation based on parameters from the original <code>LimeNewCalculator.xlsx</code> sheet:",
+            "help-calc-formula": "Lime Red Use = Indican &times; Multiplier",
+            "help-calc-p2": "By default, with an Indican level of <strong>18.0</strong> and a Multiplier of <strong>15.0</strong>, the required Lime Red Use is <strong>270.0</strong>.",
+            "help-def-header": "Key Terms Defined",
+            "help-def-indican-strong": "Indican:",
+            "help-def-indican-text": "A naturally occurring organic compound (glucoside) extracted from indigo plants. Measuring Indican levels helps determine indigo yield potential.",
+            "help-def-multiplier-strong": "Multiplier:",
+            "help-def-multiplier-text": "The dosage coefficient or scaling factor used to map raw chemical readouts to actual weight or volume adjustments.",
+            "help-def-limered-strong": "Lime Red Use:",
+            "help-def-limered-text": "The calculated quantity of lime substance required to neutralize, precipitate, or process the target solution based on the Indican reading.",
+            "result-title": "Calculation Result",
+            "result-label": "Lime Red Use",
+            "result-unit": "Units Required",
+            "save-log": "Save to Log",
+            "history-title": "Calculation Log",
+            "export-csv": "Export CSV",
+            "clear-history": "Clear All",
+            "th-time": "Time",
+            "th-indican": "Indican",
+            "th-multiplier": "Multiplier",
+            "th-limered": "Lime Red",
+            "empty-title": "No saved calculations yet.",
+            "empty-desc": "Adjust parameters and click \"Save to Log\" to store records.",
+            "footer-text": "&copy; 2026 Lime Red Calculator. Created for easy online and mobile use. Hostable on GitHub Pages.",
+            // Dynamic & Dialog Values
+            confirmClear: "Are you sure you want to clear your calculation log?",
+            saved: "Saved!",
+            deleteTitle: "Delete calculation",
+            saveText: "Save to Log"
+        },
+        th: {
+            title: "เครื่องคำนวณปูนแดง",
+            subtitle: "คำนวณปริมาณการใช้ปูนแดงจากค่าอินดิแคนได้ทันที",
+            "parameters-title": "ค่าตัวแปรการคำนวณ",
+            "indican-label": "ค่าอินดิแคน",
+            "multiplier-label": "ตัวคูณ",
+            "presets-label": "ค่าด่วนที่ตั้งไว้",
+            "preset-default": "ค่าเริ่มต้น (18.0 &times; 15)",
+            "preset-low": "ต่ำ (10.0 &times; 15)",
+            "preset-medium": "ปานกลาง (25.0 &times; 15)",
+            "preset-high": "สูง (40.0 &times; 20)",
+            "help-title": "หลักการทำงานและคำอธิบาย",
+            "help-calc-header": "สูตรและคณิตศาสตร์",
+            "help-calc-p1": "เครื่องคำนวณนี้ใช้วิธีคำนวณอัตราส่วนโดยตรงตามตารางคำนวณเดิมในไฟล์ <code>LimeNewCalculator.xlsx</code>:",
+            "help-calc-formula": "ปริมาณปูนแดงที่ใช้ = ค่าอินดิแคน &times; ตัวคูณ",
+            "help-calc-p2": "โดยปกติ หากกำหนดค่าอินดิแคนเป็น <strong>18.0</strong> และตัวคูณเป็น <strong>15.0</strong> ปริมาณปูนแดงที่ใช้จะเท่ากับ <strong>270.0</strong>",
+            "help-def-header": "คำอธิบายคำศัพท์สำคัญ",
+            "help-def-indican-strong": "อินดิแคน (Indican):",
+            "help-def-indican-text": "สารประกอบอินทรีย์ตามธรรมชาติที่สกัดจากต้นคราม การวัดค่าอินดิแคนช่วยระบุแนวโน้มผลผลิตสีกรมท่า",
+            "help-def-multiplier-strong": "ตัวคูณ (Multiplier):",
+            "help-def-multiplier-text": "ค่าคงที่ปริมาณยาหรือค่าตัวคูณสเกลที่ใช้ในการแปลงผลวิเคราะห์ทางเคมีให้ออกมาเป็นน้ำหนักหรือปริมาตรจริง",
+            "help-def-limered-strong": "ปริมาณปูนแดงที่ใช้ (Lime Red Use):",
+            "help-def-limered-text": "ปริมาณของสารปูนแดงที่ต้องใช้ในการทำปฏิกิริยา ตกตะกอน หรือแปรรูปน้ำยากรองตามค่าอินดิแคน",
+            "result-title": "ผลลัพธ์การคำนวณ",
+            "result-label": "ปริมาณปูนแดงที่ใช้",
+            "result-unit": "หน่วยที่ต้องการใช้",
+            "save-log": "บันทึกลงประวัติ",
+            "history-title": "บันทึกประวัติการคำนวณ",
+            "export-csv": "ส่งออก CSV",
+            "clear-history": "ล้างทั้งหมด",
+            "th-time": "เวลา",
+            "th-indican": "อินดิแคน",
+            "th-multiplier": "ตัวคูณ",
+            "th-limered": "ปูนแดง",
+            "empty-title": "ยังไม่มีการบันทึกประวัติการคำนวณ",
+            "empty-desc": "ปรับตั้งค่าตัวแปรและคลิก \"บันทึกลงประวัติ\" เพื่อเก็บข้อมูล",
+            "footer-text": "&copy; 2026 เครื่องคำนวณปูนแดง. สร้างขึ้นเพื่อการใช้งานผ่านหน้าเว็บและมือถืออย่างง่ายดาย สามารถโฮสต์บน GitHub Pages ได้",
+            // Dynamic & Dialog Values
+            confirmClear: "คุณแน่ใจหรือไม่ที่จะล้างประวัติการคำนวณทั้งหมด?",
+            saved: "บันทึกแล้ว!",
+            deleteTitle: "ลบรายการคำนวณ",
+            saveText: "บันทึกลงประวัติ"
+        }
+    };
+
+    // App State
+    let history = [];
+    let currentLang = 'en';
+    const MAX_GAUGE_VALUE = 750; // 50 indican * 15 multiplier = 750. Used for result gauge scaling.
+
+    // Initialize Page
+    initTheme();
+    initLanguage();
+    initEventListeners();
+    loadHistory();
+    calculate();
+
+    // --- Theme Controller ---
+    function initTheme() {
+        const savedTheme = localStorage.getItem('lime_calc_theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'light') {
+            setTheme('light');
+        } else if (savedTheme === 'dark') {
+            setTheme('dark');
+        } else {
+            setTheme(systemPrefersDark ? 'dark' : 'light');
+        }
+    }
+
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('lime_calc_theme', theme);
+        
+        if (theme === 'dark') {
+            iconSun.style.display = 'block';
+            iconMoon.style.display = 'none';
+        } else {
+            iconSun.style.display = 'none';
+            iconMoon.style.display = 'block';
+        }
+    }
+
+    // --- Language Controller ---
+    function initLanguage() {
+        const savedLang = localStorage.getItem('lime_calc_lang');
+        const userLang = (navigator.language || navigator.userLanguage).toLowerCase();
+        
+        if (savedLang === 'en' || savedLang === 'th') {
+            setLanguage(savedLang);
+        } else {
+            // Default to Thai if browser language is Thai, otherwise English
+            setLanguage(userLang.startsWith('th') ? 'th' : 'en');
+        }
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('lime_calc_lang', lang);
+        
+        // Show the OTHER language in the switcher button
+        btnLangToggle.textContent = lang === 'en' ? 'TH' : 'EN';
+        
+        // Apply translations
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (TRANSLATIONS[lang][key]) {
+                if (key.includes('formula') || key.includes('-p') || key.includes('preset') || key.includes('footer') || key.includes('empty-desc')) {
+                    el.innerHTML = TRANSLATIONS[lang][key];
+                } else {
+                    el.textContent = TRANSLATIONS[lang][key];
+                }
+            }
+        });
+        
+        // Re-render history table to update header & button tooltips
+        renderHistory();
+    }
+
+    // --- Event Listeners ---
+    function initEventListeners() {
+        // Theme Toggle Click
+        btnThemeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // Language Toggle Click
+        btnLangToggle.addEventListener('click', () => {
+            setLanguage(currentLang === 'en' ? 'th' : 'en');
+        });
+
+        // Indican Inputs Sync
+        inputIndican.addEventListener('input', () => {
+            let val = parseFloat(inputIndican.value);
+            if (isNaN(val) || val < 0) val = 0;
+            sliderIndican.value = val;
+            clearPresetSelection();
+            calculate();
+        });
+
+        sliderIndican.addEventListener('input', () => {
+            inputIndican.value = parseFloat(sliderIndican.value).toFixed(1);
+            clearPresetSelection();
+            calculate();
+        });
+
+        // Multiplier Inputs Sync
+        inputMultiplier.addEventListener('input', () => {
+            let val = parseFloat(inputMultiplier.value);
+            if (isNaN(val) || val < 0) val = 0;
+            sliderMultiplier.value = val;
+            clearPresetSelection();
+            calculate();
+        });
+
+        sliderMultiplier.addEventListener('input', () => {
+            inputMultiplier.value = parseFloat(sliderMultiplier.value).toFixed(1);
+            clearPresetSelection();
+            calculate();
+        });
+
+        // Presets Click
+        presetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presetButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const indicanVal = parseFloat(btn.getAttribute('data-indican'));
+                const multiplierVal = parseFloat(btn.getAttribute('data-multiplier'));
+                
+                inputIndican.value = indicanVal.toFixed(1);
+                sliderIndican.value = indicanVal;
+                
+                inputMultiplier.value = multiplierVal.toFixed(1);
+                sliderMultiplier.value = multiplierVal;
+                
+                calculate();
+            });
+        });
+
+        // Accordions Toggle
+        accordions.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                if (isActive) {
+                    item.classList.remove('active');
+                } else {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // History Actions
+        btnSaveLog.addEventListener('click', saveCurrentToLog);
+        btnClearHistory.addEventListener('click', clearAllHistory);
+        btnExportCsv.addEventListener('click', exportToCSV);
+    }
+
+    // --- Core Calculation Logic ---
+    function calculate() {
+        const indican = parseFloat(inputIndican.value) || 0;
+        const multiplier = parseFloat(inputMultiplier.value) || 0;
+        
+        const result = indican * multiplier;
+        
+        const previousVal = parseFloat(outputValue.textContent) || 0;
+        outputValue.textContent = result.toFixed(1);
+        
+        if (Math.abs(previousVal - result) > 0.05) {
+            outputValue.classList.remove('pulse');
+            void outputValue.offsetWidth; // Force reflow to restart animation
+            outputValue.classList.add('pulse');
+        }
+
+        const gaugePercentage = Math.min(100, Math.max(0, (result / MAX_GAUGE_VALUE) * 100));
+        gaugeFill.style.width = `${gaugePercentage}%`;
+    }
+
+    function clearPresetSelection() {
+        presetButtons.forEach(btn => btn.classList.remove('active'));
+    }
+
+    // --- History Log Management ---
+    function loadHistory() {
+        const storedHistory = localStorage.getItem('lime_calc_history');
+        if (storedHistory) {
+            try {
+                history = JSON.parse(storedHistory);
+            } catch (e) {
+                history = [];
+            }
+        }
+        renderHistory();
+    }
+
+    function renderHistory() {
+        if (!tbodyHistory) return;
+        tbodyHistory.innerHTML = '';
+        
+        if (history.length === 0) {
+            historyEmptyState.style.display = 'flex';
+            historyActions.style.display = 'none';
+            return;
+        }
+
+        historyEmptyState.style.display = 'none';
+        historyActions.style.display = 'flex';
+
+        history.slice().reverse().forEach((entry, reverseIdx) => {
+            const originalIdx = history.length - 1 - reverseIdx;
+            
+            const tr = document.createElement('tr');
+            
+            const timeTd = document.createElement('td');
+            timeTd.textContent = entry.time;
+            
+            const indicanTd = document.createElement('td');
+            indicanTd.textContent = entry.indican.toFixed(1);
+            
+            const multiplierTd = document.createElement('td');
+            multiplierTd.textContent = entry.multiplier.toFixed(1);
+            
+            const resultTd = document.createElement('td');
+            resultTd.style.fontWeight = '600';
+            resultTd.textContent = entry.result.toFixed(1);
+            
+            const actionTd = document.createElement('td');
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.setAttribute('title', TRANSLATIONS[currentLang].deleteTitle);
+            deleteBtn.setAttribute('aria-label', `${TRANSLATIONS[currentLang].deleteTitle} from ${entry.time}`);
+            deleteBtn.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            `;
+            deleteBtn.addEventListener('click', () => deleteHistoryItem(originalIdx));
+            actionTd.appendChild(deleteBtn);
+            
+            tr.appendChild(timeTd);
+            tr.appendChild(indicanTd);
+            tr.appendChild(multiplierTd);
+            tr.appendChild(resultTd);
+            tr.appendChild(actionTd);
+            
+            tbodyHistory.appendChild(tr);
+        });
+    }
+
+    function saveCurrentToLog() {
+        const indican = parseFloat(inputIndican.value) || 0;
+        const multiplier = parseFloat(inputMultiplier.value) || 0;
+        const result = indican * multiplier;
+        
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        
+        const entry = {
+            time: timeStr,
+            indican: indican,
+            multiplier: multiplier,
+            result: result
+        };
+        
+        history.push(entry);
+        localStorage.setItem('lime_calc_history', JSON.stringify(history));
+        renderHistory();
+
+        // Visual feedback on save button
+        const originalHtml = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span data-i18n="save-log">${TRANSLATIONS[currentLang]["save-log"]}</span>
+        `;
+        btnSaveLog.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+        btnSaveLog.innerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            ${TRANSLATIONS[currentLang].saved}
+        `;
+        
+        setTimeout(() => {
+            btnSaveLog.style.background = '';
+            btnSaveLog.innerHTML = originalHtml;
+        }, 1200);
+    }
+
+    function deleteHistoryItem(index) {
+        history.splice(index, 1);
+        localStorage.setItem('lime_calc_history', JSON.stringify(history));
+        renderHistory();
+    }
+
+    function clearAllHistory() {
+        if (confirm(TRANSLATIONS[currentLang].confirmClear)) {
+            history = [];
+            localStorage.removeItem('lime_calc_history');
+            renderHistory();
+        }
+    }
+
+    // --- CSV Export Utility ---
+    function exportToCSV() {
+        if (history.length === 0) return;
+        
+        let csvContent = "data:text/csv;charset=utf-8,";
+        
+        // Headers (localized dynamically based on active language)
+        const headers = [
+            TRANSLATIONS[currentLang]["th-time"],
+            TRANSLATIONS[currentLang]["th-indican"],
+            TRANSLATIONS[currentLang]["th-multiplier"],
+            TRANSLATIONS[currentLang]["th-limered"]
+        ].join(",");
+        csvContent += headers + "\n";
+        
+        // Rows
+        history.forEach(entry => {
+            csvContent += `"${entry.time}",${entry.indican},${entry.multiplier},${entry.result}\n`;
+        });
+        
+        // Download Trigger
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `lime_red_calculation_log_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+});
