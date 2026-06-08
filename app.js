@@ -4,24 +4,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const sliderIndican = document.getElementById('slider-indican');
     const inputMultiplier = document.getElementById('input-multiplier');
     const sliderMultiplier = document.getElementById('slider-multiplier');
-    
+
     const outputValue = document.getElementById('output-value');
     const gaugeFill = document.getElementById('gauge-fill');
-    
+
     const btnSaveLog = document.getElementById('btn-save-log');
     const btnClearHistory = document.getElementById('btn-clear-history');
     const btnExportCsv = document.getElementById('btn-export-csv');
     const historyActions = document.getElementById('history-actions');
     const tbodyHistory = document.getElementById('tbody-history');
     const historyEmptyState = document.getElementById('history-empty-state');
-    
+
     const presetButtons = document.querySelectorAll('.preset-btn');
     const btnThemeToggle = document.getElementById('btn-theme-toggle');
     const iconSun = document.getElementById('icon-sun');
     const iconMoon = document.getElementById('icon-moon');
-    
+
     const btnLangToggle = document.getElementById('btn-lang-toggle');
-    
+
     // Accordion Elements
     const accordions = document.querySelectorAll('.accordion-item');
 
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initTheme() {
         const savedTheme = localStorage.getItem('lime_calc_theme');
         const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
+
         if (savedTheme === 'light') {
             setTheme('light');
         } else if (savedTheme === 'dark') {
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('lime_calc_theme', theme);
-        
+
         if (theme === 'dark') {
             iconSun.style.display = 'block';
             iconMoon.style.display = 'none';
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initLanguage() {
         const savedLang = localStorage.getItem('lime_calc_lang');
         const userLang = (navigator.language || navigator.userLanguage).toLowerCase();
-        
+
         if (savedLang === 'en' || savedLang === 'th') {
             setLanguage(savedLang);
         } else {
@@ -171,10 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function setLanguage(lang) {
         currentLang = lang;
         localStorage.setItem('lime_calc_lang', lang);
-        
+
         // Show the OTHER language in the switcher button
         btnLangToggle.textContent = lang === 'en' ? 'TH' : 'EN';
-        
+
         // Apply translations
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
@@ -186,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
-        
+
         // Re-render history table to update header & button tooltips
         renderHistory();
     }
@@ -241,19 +241,19 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', () => {
                 presetButtons.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                
+
                 const indicanVal = parseFloat(btn.getAttribute('data-indican'));
                 const multiplierVal = parseFloat(btn.getAttribute('data-multiplier'));
-                
+
                 updateSliderMax(sliderIndican, indicanVal, DEFAULT_INDICAN_MAX);
                 updateSliderMax(sliderMultiplier, multiplierVal, DEFAULT_MULTIPLIER_MAX);
-                
+
                 inputIndican.value = indicanVal.toFixed(1);
                 sliderIndican.value = indicanVal;
-                
+
                 inputMultiplier.value = multiplierVal.toFixed(1);
                 sliderMultiplier.value = multiplierVal;
-                
+
                 calculate();
             });
         });
@@ -281,12 +281,12 @@ document.addEventListener('DOMContentLoaded', () => {
     function calculate() {
         const indican = parseFloat(inputIndican.value) || 0;
         const multiplier = parseFloat(inputMultiplier.value) || 0;
-        
+
         const result = indican * multiplier;
-        
+
         const previousVal = parseFloat(outputValue.textContent) || 0;
         outputValue.textContent = result.toFixed(1);
-        
+
         if (Math.abs(previousVal - result) > 0.05) {
             outputValue.classList.remove('pulse');
             void outputValue.offsetWidth; // Force reflow to restart animation
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
             newMax = Math.ceil(value / 10) * 10;
         }
         slider.max = newMax;
-        
+
         const suffix = slider.id.split('-')[1];
         const container = document.getElementById(`labels-${suffix}`);
         if (container) {
@@ -339,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderHistory() {
         if (!tbodyHistory) return;
         tbodyHistory.innerHTML = '';
-        
+
         if (history.length === 0) {
             historyEmptyState.style.display = 'flex';
             historyActions.style.display = 'none';
@@ -351,22 +351,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
         history.slice().reverse().forEach((entry, reverseIdx) => {
             const originalIdx = history.length - 1 - reverseIdx;
-            
+
             const tr = document.createElement('tr');
-            
+
             const timeTd = document.createElement('td');
             timeTd.textContent = entry.time;
-            
+
             const indicanTd = document.createElement('td');
             indicanTd.textContent = entry.indican.toFixed(1);
-            
+
             const multiplierTd = document.createElement('td');
             multiplierTd.textContent = entry.multiplier.toFixed(1);
-            
+
             const resultTd = document.createElement('td');
             resultTd.style.fontWeight = '600';
             resultTd.textContent = entry.result.toFixed(1);
-            
+
             const actionTd = document.createElement('td');
             const deleteBtn = document.createElement('button');
             deleteBtn.className = 'delete-btn';
@@ -380,13 +380,13 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             deleteBtn.addEventListener('click', () => deleteHistoryItem(originalIdx));
             actionTd.appendChild(deleteBtn);
-            
+
             tr.appendChild(timeTd);
             tr.appendChild(indicanTd);
             tr.appendChild(multiplierTd);
             tr.appendChild(resultTd);
             tr.appendChild(actionTd);
-            
+
             tbodyHistory.appendChild(tr);
         });
     }
@@ -395,17 +395,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const indican = parseFloat(inputIndican.value) || 0;
         const multiplier = parseFloat(inputMultiplier.value) || 0;
         const result = indican * multiplier;
-        
+
         const now = new Date();
         const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        
+
         const entry = {
             time: timeStr,
             indican: indican,
             multiplier: multiplier,
             result: result
         };
-        
+
         history.push(entry);
         localStorage.setItem('lime_calc_history', JSON.stringify(history));
         renderHistory();
@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </svg>
             ${TRANSLATIONS[currentLang].saved}
         `;
-        
+
         setTimeout(() => {
             btnSaveLog.style.background = '';
             btnSaveLog.innerHTML = originalHtml;
@@ -450,9 +450,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- CSV Export Utility ---
     function exportToCSV() {
         if (history.length === 0) return;
-        
+
         let csvContent = "data:text/csv;charset=utf-8,";
-        
+
         // Headers (localized dynamically based on active language)
         const headers = [
             TRANSLATIONS[currentLang]["th-time"],
@@ -461,17 +461,17 @@ document.addEventListener('DOMContentLoaded', () => {
             TRANSLATIONS[currentLang]["th-limered"]
         ].join(",");
         csvContent += headers + "\n";
-        
+
         // Rows
         history.forEach(entry => {
             csvContent += `"${entry.time}",${entry.indican},${entry.multiplier},${entry.result}\n`;
         });
-        
+
         // Download Trigger
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `lime_red_calculation_log_${new Date().toISOString().slice(0,10)}.csv`);
+        link.setAttribute("download", `lime_red_calculation_log_${new Date().toISOString().slice(0, 10)}.csv`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
