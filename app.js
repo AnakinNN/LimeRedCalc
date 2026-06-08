@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Translation Dictionaries
     const TRANSLATIONS = {
         en: {
-            title: "Lime Red Calculator",
+            title: "Lime Red Calculator ProductSNRU",
             subtitle: "Determine lime usage from indican levels instantly",
             "parameters-title": "Calculator Parameters",
             "indican-label": "Indican Value",
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "preset-high": "High (40.0 &times; 20)",
             "help-title": "How It Works & Explanation",
             "help-calc-header": "Formula & Math",
-            "help-calc-p1": "This calculator performs a direct ratio calculation based on parameters from the original <code>LimeNewCalculator.xlsx</code> sheet:",
+            "help-calc-p1": "This calculator performs a direct ratio calculation based on parameters:",
             "help-calc-formula": "Lime Red Use = Indican &times; Multiplier",
             "help-calc-p2": "By default, with an Indican level of <strong>18.0</strong> and a Multiplier of <strong>15.0</strong>, the required Lime Red Use is <strong>270.0</strong>.",
             "help-def-header": "Key Terms Defined",
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "th-limered": "Lime Red",
             "empty-title": "No saved calculations yet.",
             "empty-desc": "Adjust parameters and click \"Save to Log\" to store records.",
-            "footer-text": "&copy; 2026 Lime Red Calculator. Created for easy online and mobile use. Hostable on GitHub Pages.",
+            "footer-text": "&copy; 2026 Lime Red Calculator ProductSNRU. Created for easy online and mobile use. Powered by <a href=\"mailto:iampk@duck.com\">iampk@duck.com</a> (Contact Us)",
             // Dynamic & Dialog Values
             confirmClear: "Are you sure you want to clear your calculation log?",
             saved: "Saved!",
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             saveText: "Save to Log"
         },
         th: {
-            title: "เครื่องคำนวณปูนแดง",
+            title: "เครื่องคำนวณปูนแดง ProductSNRU",
             subtitle: "คำนวณปริมาณการใช้ปูนแดงจากค่าอินดิแคนได้ทันที",
             "parameters-title": "ค่าตัวแปรการคำนวณ",
             "indican-label": "ค่าอินดิแคน",
@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "preset-high": "สูง (40.0 &times; 20)",
             "help-title": "หลักการทำงานและคำอธิบาย",
             "help-calc-header": "สูตรและคณิตศาสตร์",
-            "help-calc-p1": "เครื่องคำนวณนี้ใช้วิธีคำนวณอัตราส่วนโดยตรงตามตารางคำนวณเดิมในไฟล์ <code>LimeNewCalculator.xlsx</code>:",
+            "help-calc-p1": "เครื่องคำนวณนี้ใช้วิธีคำนวณอัตราส่วนโดยตรง:",
             "help-calc-formula": "ปริมาณปูนแดงที่ใช้ = ค่าอินดิแคน &times; ตัวคูณ",
             "help-calc-p2": "โดยปกติ หากกำหนดค่าอินดิแคนเป็น <strong>18.0</strong> และตัวคูณเป็น <strong>15.0</strong> ปริมาณปูนแดงที่ใช้จะเท่ากับ <strong>270.0</strong>",
             "help-def-header": "คำอธิบายคำศัพท์สำคัญ",
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "th-limered": "ปูนแดง",
             "empty-title": "ยังไม่มีการบันทึกประวัติการคำนวณ",
             "empty-desc": "ปรับตั้งค่าตัวแปรและคลิก \"บันทึกลงประวัติ\" เพื่อเก็บข้อมูล",
-            "footer-text": "&copy; 2026 เครื่องคำนวณปูนแดง. สร้างขึ้นเพื่อการใช้งานผ่านหน้าเว็บและมือถืออย่างง่ายดาย สามารถโฮสต์บน GitHub Pages ได้",
+            "footer-text": "&copy; 2026 เครื่องคำนวณปูนแดง ProductSNRU. สร้างขึ้นเพื่อการใช้งานผ่านหน้าเว็บและมือถืออย่างง่ายดาย พัฒนาโดย <a href=\"mailto:iampk@duck.com\">iampk@duck.com</a> (ติดต่อเรา)",
             // Dynamic & Dialog Values
             confirmClear: "คุณแน่ใจหรือไม่ที่จะล้างประวัติการคำนวณทั้งหมด?",
             saved: "บันทึกแล้ว!",
