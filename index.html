@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="An interactive, responsive online Lime Red Calculator ProductSNRU to compute Lime Red Use from Indican and Multipliers. Works on desktop and mobile.">
-    <title>Lime Red Calculator ProductSNRU - Online Interactive Tool</title>
+    <meta name="description" content="An interactive, responsive online Lime Red Calculator to compute lime usage from indigo water volume and red lime water dosage. Works on desktop and mobile.">
+    <title>Lime Red Calculator for Indigo Water Precipitation by ProductSNRU - Online Interactive Tool</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,8 +14,8 @@
             <div class="brand">
                 <div class="brand-icon">L</div>
                 <div class="brand-title">
-                    <h1 data-i18n="title">Lime Red Calculator ProductSNRU</h1>
-                    <p data-i18n="subtitle">Determine lime usage from indican levels instantly</p>
+                    <h1 data-i18n="title">Lime Red Calculator for Indigo Water Precipitation by ProductSNRU</h1>
+                    <p data-i18n="subtitle">Determine lime usage per indigo water volume instantly</p>
                 </div>
             </div>
             <div class="header-actions" style="display: flex; gap: 0.75rem; align-items: center;">
@@ -69,38 +69,38 @@
                     <!-- Input 1: Indican -->
                     <div class="input-group">
                         <div class="input-header">
-                            <label for="input-indican" class="input-label" data-i18n="indican-label">Indican Value</label>
+                            <label for="input-indican" class="input-label" data-i18n="indican-label">Indigo Water Volume (Liters)</label>
                         </div>
                         <div class="input-wrapper">
                             <input type="number" id="input-indican" class="num-input" value="18.0" min="0" max="10000" step="0.1" aria-describedby="indican-help">
                             <span class="input-unit">IND</span>
                         </div>
                         <div class="slider-container">
-                            <input type="range" id="slider-indican" min="0" max="100" step="0.5" value="18.0" aria-label="Indican Value Slider">
+                            <input type="range" id="slider-indican" min="0" max="1000" step="0.5" value="18.0" aria-label="Indigo Water Volume Slider">
                         </div>
                         <div class="slider-labels" id="labels-indican">
                             <span>0.0</span>
-                            <span class="mid-label">50.0</span>
-                            <span class="max-label">100.0</span>
+                            <span class="mid-label">500.0</span>
+                            <span class="max-label">1000.0</span>
                         </div>
                     </div>
 
                     <!-- Input 2: Multiplier -->
                     <div class="input-group">
                         <div class="input-header">
-                            <label for="input-multiplier" class="input-label" data-i18n="multiplier-label">Multiplier</label>
+                            <label for="input-multiplier" class="input-label" data-i18n="multiplier-label">Red Lime Water Amount (Grams)</label>
                         </div>
                         <div class="input-wrapper">
                             <input type="number" id="input-multiplier" class="num-input" value="15.0" min="0" max="10000" step="0.1" aria-describedby="multiplier-help">
                             <span class="input-unit">x</span>
                         </div>
                         <div class="slider-container">
-                            <input type="range" id="slider-multiplier" min="0" max="100" step="0.5" value="15.0" aria-label="Multiplier Slider">
+                            <input type="range" id="slider-multiplier" min="0" max="30" step="0.5" value="15.0" aria-label="Red Lime Water Amount Slider">
                         </div>
                         <div class="slider-labels" id="labels-multiplier">
                             <span>0.0</span>
-                            <span class="mid-label">50.0</span>
-                            <span class="max-label">100.0</span>
+                            <span class="mid-label">15.0</span>
+                            <span class="max-label">30.0</span>
                         </div>
                     </div>
 
@@ -137,9 +137,9 @@
                         <div class="accordion-content">
                             <p data-i18n="help-calc-p1">This calculator performs a direct ratio calculation based on parameters:</p>
                             <p style="background: var(--bg-surface-soft); padding: 0.75rem; border-radius: var(--border-radius-sm); font-family: monospace; text-align: center; font-weight: bold; margin: 0.5rem 0;" data-i18n="help-calc-formula">
-                                Lime Red Use = Indican &times; Multiplier
+                                Lime Red Use = Indigo Water (L) &times; Red Lime Water (g)
                             </p>
-                            <p data-i18n="help-calc-p2">By default, with an Indican level of <strong>18.0</strong> and a Multiplier of <strong>15.0</strong>, the required Lime Red Use is <strong>270.0</strong>.</p>
+                            <p data-i18n="help-calc-p2">By default, with an Indigo Water level of <strong>18.0</strong> and a Red Lime Water amount of <strong>15.0</strong>, the required Lime Red Use is <strong>270.0</strong>.</p>
                         </div>
                     </div>
 
@@ -151,9 +151,9 @@
                             </svg>
                         </div>
                         <div class="accordion-content">
-                            <p id="help-def-indican-p"><strong data-i18n="help-def-indican-strong">Indican:</strong> <span data-i18n="help-def-indican-text">A naturally occurring organic compound (glucoside) extracted from indigo plants. Measuring Indican levels helps determine indigo yield potential.</span></p>
-                            <p id="help-def-multiplier-p"><strong data-i18n="help-def-multiplier-strong">Multiplier:</strong> <span data-i18n="help-def-multiplier-text">The dosage coefficient or scaling factor used to map raw chemical readouts to actual weight or volume adjustments.</span></p>
-                            <p id="help-def-limered-p"><strong data-i18n="help-def-limered-strong">Lime Red Use:</strong> <span data-i18n="help-def-limered-text">The calculated quantity of lime substance required to neutralize, precipitate, or process the target solution based on the Indican reading.</span></p>
+                            <p id="help-def-indican-p"><strong data-i18n="help-def-indican-strong">Indigo Water Volume:</strong> <span data-i18n="help-def-indican-text">The volume of extracted indigo water to be precipitated with red lime.</span></p>
+                            <p id="help-def-multiplier-p"><strong data-i18n="help-def-multiplier-strong">Red Lime Water Amount:</strong> <span data-i18n="help-def-multiplier-text">The amount of red lime water (in grams) used per liter of indigo water.</span></p>
+                            <p id="help-def-limered-p"><strong data-i18n="help-def-limered-strong">Lime Red Use:</strong> <span data-i18n="help-def-limered-text">The calculated quantity of lime substance required to neutralize, precipitate, or process the target solution based on the indigo water volume.</span></p>
                         </div>
                     </div>
                 </section>
@@ -174,7 +174,7 @@
                     <div class="result-container">
                         <span class="result-label" data-i18n="result-label">Lime Red Use</span>
                         <div id="output-value" class="result-value">270.0</div>
-                        <span class="result-unit" data-i18n="result-unit">Units Required</span>
+                        <span class="result-unit" data-i18n="result-unit">Units Required (Grams)</span>
 
                         <!-- Gauge/Progress Bar -->
                         <div class="gauge-container">
@@ -225,9 +225,9 @@
                             <thead>
                                 <tr>
                                     <th data-i18n="th-time">Time</th>
-                                    <th data-i18n="th-indican">Indican</th>
-                                    <th data-i18n="th-multiplier">Multiplier</th>
-                                    <th data-i18n="th-limered">Lime Red</th>
+                                    <th data-i18n="th-indican">Indigo Water (L)</th>
+                                    <th data-i18n="th-multiplier">Red Lime Water (g)</th>
+                                    <th data-i18n="th-limered">Lime Red (g)</th>
                                     <th style="width: 50px;"></th>
                                 </tr>
                             </thead>
@@ -250,7 +250,7 @@
 
         <!-- Footer -->
         <footer>
-            <p data-i18n="footer-text">&copy; 2026 Lime Red Calculator ProductSNRU. Created for easy online and mobile use. Powered by <a href="mailto:iampk@duck.com">iampk@duck.com</a> (Contact Us)</p>
+            <p data-i18n="footer-text">&copy; 2026 Lime Red Calculator for Indigo Water Precipitation by ProductSNRU. Created for easy online and mobile use. Powered by <a href="mailto:iampk@duck.com">iampk@duck.com</a> (Contact Us)</p>
         </footer>
     </div>
 
