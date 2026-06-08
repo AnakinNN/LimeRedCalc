@@ -118,7 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // App State
     let history = [];
     let currentLang = 'en';
-    const MAX_GAUGE_VALUE = 750; // 50 indican * 15 multiplier = 750. Used for result gauge scaling.
+    const DEFAULT_INDICAN_MAX = 100;
+    const DEFAULT_MULTIPLIER_MAX = 100;
 
     // Initialize Page
     initTheme();
@@ -207,6 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
         inputIndican.addEventListener('input', () => {
             let val = parseFloat(inputIndican.value);
             if (isNaN(val) || val < 0) val = 0;
+            updateSliderMax(sliderIndican, val, DEFAULT_INDICAN_MAX);
             sliderIndican.value = val;
             clearPresetSelection();
             calculate();
@@ -222,6 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
         inputMultiplier.addEventListener('input', () => {
             let val = parseFloat(inputMultiplier.value);
             if (isNaN(val) || val < 0) val = 0;
+            updateSliderMax(sliderMultiplier, val, DEFAULT_MULTIPLIER_MAX);
             sliderMultiplier.value = val;
             clearPresetSelection();
             calculate();
@@ -241,6 +244,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 const indicanVal = parseFloat(btn.getAttribute('data-indican'));
                 const multiplierVal = parseFloat(btn.getAttribute('data-multiplier'));
+                
+                updateSliderMax(sliderIndican, indicanVal, DEFAULT_INDICAN_MAX);
+                updateSliderMax(sliderMultiplier, multiplierVal, DEFAULT_MULTIPLIER_MAX);
                 
                 inputIndican.value = indicanVal.toFixed(1);
                 sliderIndican.value = indicanVal;
@@ -287,8 +293,30 @@ document.addEventListener('DOMContentLoaded', () => {
             outputValue.classList.add('pulse');
         }
 
-        const gaugePercentage = Math.min(100, Math.max(0, (result / MAX_GAUGE_VALUE) * 100));
+        const currentMaxIndican = parseFloat(sliderIndican.max) || DEFAULT_INDICAN_MAX;
+        const currentMaxMultiplier = parseFloat(sliderMultiplier.max) || DEFAULT_MULTIPLIER_MAX;
+        const dynamicMaxGauge = currentMaxIndican * currentMaxMultiplier;
+
+        const gaugePercentage = Math.min(100, Math.max(0, (result / dynamicMaxGauge) * 100));
         gaugeFill.style.width = `${gaugePercentage}%`;
+    }
+
+    function updateSliderMax(slider, value, defaultMax) {
+        let newMax = defaultMax;
+        if (value > defaultMax) {
+            // Round up to nearest 10 for neat increments/labels
+            newMax = Math.ceil(value / 10) * 10;
+        }
+        slider.max = newMax;
+        
+        const suffix = slider.id.split('-')[1];
+        const container = document.getElementById(`labels-${suffix}`);
+        if (container) {
+            const midLabel = container.querySelector('.mid-label');
+            const maxLabel = container.querySelector('.max-label');
+            if (midLabel) midLabel.textContent = (newMax / 2).toFixed(1);
+            if (maxLabel) maxLabel.textContent = newMax.toFixed(1);
+        }
     }
 
     function clearPresetSelection() {
