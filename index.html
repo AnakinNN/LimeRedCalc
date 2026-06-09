@@ -56,245 +56,239 @@
 
         <!-- Main Dashboard -->
         <main class="dashboard-grid">
-            <!-- Left Side: Inputs & About -->
-            <div class="dashboard-left" style="display: flex; flex-direction: column; gap: 2rem;">
-                <!-- Inputs Card -->
-                <section class="card" aria-labelledby="inputs-card-title">
-                    <h2 id="inputs-card-title" class="card-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="4" y1="21" x2="4" y2="14"></line>
-                            <line x1="4" y1="10" x2="4" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12" y2="3"></line>
-                            <line x1="20" y1="21" x2="20" y2="16"></line>
-                            <line x1="20" y1="12" x2="20" y2="3"></line>
-                            <line x1="1" y1="14" x2="7" y2="14"></line>
-                            <line x1="9" y1="8" x2="15" y2="8"></line>
-                            <line x1="17" y1="16" x2="23" y2="16"></line>
+            <!-- Inputs Card (Parameters) -->
+            <section class="card parameters-card" aria-labelledby="inputs-card-title">
+                <h2 id="inputs-card-title" class="card-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="21" x2="4" y2="14"></line>
+                        <line x1="4" y1="10" x2="4" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12" y2="3"></line>
+                        <line x1="20" y1="21" x2="20" y2="16"></line>
+                        <line x1="20" y1="12" x2="20" y2="3"></line>
+                        <line x1="1" y1="14" x2="7" y2="14"></line>
+                        <line x1="9" y1="8" x2="15" y2="8"></line>
+                        <line x1="17" y1="16" x2="23" y2="16"></line>
+                    </svg>
+                    <span data-i18n="parameters-title">Calculator Parameters</span>
+                </h2>
+
+                <!-- Input 1: Indican -->
+                <div class="input-group">
+                    <div class="input-header">
+                        <label for="input-indican" class="input-label" data-i18n="indican-label">Indigo Water Volume
+                            (Liters)</label>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="input-indican" class="num-input" value="18.0" min="0" max="10000"
+                            step="0.1" aria-describedby="indican-help">
+                        <span class="input-unit">IND</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="slider-indican" min="0" max="1000" step="0.5" value="18.0"
+                            aria-label="Indigo Water Volume Slider">
+                    </div>
+                    <div class="slider-labels" id="labels-indican">
+                        <span>0.0</span>
+                        <span class="mid-label">500.0</span>
+                        <span class="max-label">1000.0</span>
+                    </div>
+                </div>
+
+                <!-- Input 2: Multiplier -->
+                <div class="input-group">
+                    <div class="input-header">
+                        <label for="input-multiplier" class="input-label" data-i18n="multiplier-label">Red Lime
+                            Water Amount (Grams)</label>
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="input-multiplier" class="num-input" value="15.0" min="0"
+                            max="10000" step="0.1" aria-describedby="multiplier-help">
+                        <span class="input-unit">x</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" id="slider-multiplier" min="0" max="30" step="0.5" value="15.0"
+                            aria-label="Red Lime Water Amount Slider">
+                    </div>
+                    <div class="slider-labels" id="labels-multiplier">
+                        <span>0.0</span>
+                        <span class="mid-label">15.0</span>
+                        <span class="max-label">30.0</span>
+                    </div>
+                </div>
+
+                <!-- Presets -->
+                <div class="input-group">
+                    <span class="input-label" data-i18n="presets-label">Quick Presets</span>
+                    <div class="presets-grid">
+                        <button type="button" id="btn-preset-1" class="preset-btn active" data-indican="18.0"
+                            data-multiplier="15.0" data-i18n="preset-default">Default (18.0 &times; 15)</button>
+                        <button type="button" id="btn-preset-2" class="preset-btn" data-indican="10.0"
+                            data-multiplier="15.0" data-i18n="preset-low">Low (10.0 &times; 15)</button>
+                        <button type="button" id="btn-preset-3" class="preset-btn" data-indican="25.0"
+                            data-multiplier="15.0" data-i18n="preset-medium">Medium (25.0 &times; 15)</button>
+                        <button type="button" id="btn-preset-4" class="preset-btn" data-indican="40.0"
+                            data-multiplier="20.0" data-i18n="preset-high">High (40.0 &times; 20)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Result Display Card -->
+            <section class="card result-card" aria-labelledby="result-card-title">
+                <h2 id="result-card-title" class="card-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span data-i18n="result-title">Calculation Result</span>
+                </h2>
+
+                <div class="result-container">
+                    <span class="result-label" data-i18n="result-label">Lime Red Use</span>
+                    <div id="output-value" class="result-value">270.0</div>
+                    <span class="result-unit" data-i18n="result-unit">Units Required (Grams)</span>
+
+                    <!-- Gauge/Progress Bar -->
+                    <div class="gauge-container">
+                        <div id="gauge-fill" class="gauge-fill" style="width: 54%;"></div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="btn-save-log" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
                         </svg>
-                        <span data-i18n="parameters-title">Calculator Parameters</span>
+                        <span data-i18n="save-log">Save to Log</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Information/Help Accordion -->
+            <section class="card help-card" aria-labelledby="help-card-title">
+                <h2 id="help-card-title" class="card-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    <span data-i18n="help-title">How It Works & Explanation</span>
+                </h2>
+
+                <div class="accordion-item active" id="acc-calculation">
+                    <div class="accordion-header" id="acc-header-calc">
+                        <span data-i18n="help-calc-header">Formula & Math</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p data-i18n="help-calc-p1">This calculator performs a direct ratio calculation based on
+                            parameters:</p>
+                        <p style="background: var(--bg-surface-soft); padding: 0.75rem; border-radius: var(--border-radius-sm); font-family: monospace; text-align: center; font-weight: bold; margin: 0.5rem 0;"
+                            data-i18n="help-calc-formula">
+                            Lime Red Use = Indigo Water (L) &times; Red Lime Water (g)
+                        </p>
+                        <p data-i18n="help-calc-p2">By default, with an Indigo Water level of <strong>18.0</strong>
+                            and a Red Lime Water amount of <strong>15.0</strong>, the required Lime Red Use is
+                            <strong>270.0</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item" id="acc-definitions">
+                    <div class="accordion-header" id="acc-header-def">
+                        <span data-i18n="help-def-header">Key Terms Defined</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        <p id="help-def-indican-p"><strong data-i18n="help-def-indican-strong">Indigo Water
+                                Volume:</strong> <span data-i18n="help-def-indican-text">The volume of extracted
+                                indigo water to be precipitated with red lime.</span></p>
+                        <p id="help-def-multiplier-p"><strong data-i18n="help-def-multiplier-strong">Red Lime Water
+                                Amount:</strong> <span data-i18n="help-def-multiplier-text">The amount of red lime
+                                water (in grams) used per liter of indigo water.</span></p>
+                        <p id="help-def-limered-p"><strong data-i18n="help-def-limered-strong">Lime Red
+                                Use:</strong> <span data-i18n="help-def-limered-text">The calculated quantity of
+                                lime substance required to neutralize, precipitate, or process the target solution
+                                based on the indigo water volume.</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Log Card -->
+            <section class="card history-section" aria-labelledby="history-card-title">
+                <div class="history-header">
+                    <h2 id="history-card-title" class="card-title"
+                        style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span data-i18n="history-title">Calculation Log</span>
                     </h2>
 
-                    <!-- Input 1: Indican -->
-                    <div class="input-group">
-                        <div class="input-header">
-                            <label for="input-indican" class="input-label" data-i18n="indican-label">Indigo Water Volume
-                                (Liters)</label>
-                        </div>
-                        <div class="input-wrapper">
-                            <input type="number" id="input-indican" class="num-input" value="18.0" min="0" max="10000"
-                                step="0.1" aria-describedby="indican-help">
-                            <span class="input-unit">IND</span>
-                        </div>
-                        <div class="slider-container">
-                            <input type="range" id="slider-indican" min="0" max="1000" step="0.5" value="18.0"
-                                aria-label="Indigo Water Volume Slider">
-                        </div>
-                        <div class="slider-labels" id="labels-indican">
-                            <span>0.0</span>
-                            <span class="mid-label">500.0</span>
-                            <span class="max-label">1000.0</span>
-                        </div>
-                    </div>
-
-                    <!-- Input 2: Multiplier -->
-                    <div class="input-group">
-                        <div class="input-header">
-                            <label for="input-multiplier" class="input-label" data-i18n="multiplier-label">Red Lime
-                                Water Amount (Grams)</label>
-                        </div>
-                        <div class="input-wrapper">
-                            <input type="number" id="input-multiplier" class="num-input" value="15.0" min="0"
-                                max="10000" step="0.1" aria-describedby="multiplier-help">
-                            <span class="input-unit">x</span>
-                        </div>
-                        <div class="slider-container">
-                            <input type="range" id="slider-multiplier" min="0" max="30" step="0.5" value="15.0"
-                                aria-label="Red Lime Water Amount Slider">
-                        </div>
-                        <div class="slider-labels" id="labels-multiplier">
-                            <span>0.0</span>
-                            <span class="mid-label">15.0</span>
-                            <span class="max-label">30.0</span>
-                        </div>
-                    </div>
-
-                    <!-- Presets -->
-                    <div class="input-group">
-                        <span class="input-label" data-i18n="presets-label">Quick Presets</span>
-                        <div class="presets-grid">
-                            <button type="button" id="btn-preset-1" class="preset-btn active" data-indican="18.0"
-                                data-multiplier="15.0" data-i18n="preset-default">Default (18.0 &times; 15)</button>
-                            <button type="button" id="btn-preset-2" class="preset-btn" data-indican="10.0"
-                                data-multiplier="15.0" data-i18n="preset-low">Low (10.0 &times; 15)</button>
-                            <button type="button" id="btn-preset-3" class="preset-btn" data-indican="25.0"
-                                data-multiplier="15.0" data-i18n="preset-medium">Medium (25.0 &times; 15)</button>
-                            <button type="button" id="btn-preset-4" class="preset-btn" data-indican="40.0"
-                                data-multiplier="20.0" data-i18n="preset-high">High (40.0 &times; 20)</button>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Information/Help Accordion -->
-                <section class="card" aria-labelledby="help-card-title">
-                    <h2 id="help-card-title" class="card-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="16" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                        </svg>
-                        <span data-i18n="help-title">How It Works & Explanation</span>
-                    </h2>
-
-                    <div class="accordion-item active" id="acc-calculation">
-                        <div class="accordion-header" id="acc-header-calc">
-                            <span data-i18n="help-calc-header">Formula & Math</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </div>
-                        <div class="accordion-content">
-                            <p data-i18n="help-calc-p1">This calculator performs a direct ratio calculation based on
-                                parameters:</p>
-                            <p style="background: var(--bg-surface-soft); padding: 0.75rem; border-radius: var(--border-radius-sm); font-family: monospace; text-align: center; font-weight: bold; margin: 0.5rem 0;"
-                                data-i18n="help-calc-formula">
-                                Lime Red Use = Indigo Water (L) &times; Red Lime Water (g)
-                            </p>
-                            <p data-i18n="help-calc-p2">By default, with an Indigo Water level of <strong>18.0</strong>
-                                and a Red Lime Water amount of <strong>15.0</strong>, the required Lime Red Use is
-                                <strong>270.0</strong>.</p>
-                        </div>
-                    </div>
-
-                    <div class="accordion-item" id="acc-definitions">
-                        <div class="accordion-header" id="acc-header-def">
-                            <span data-i18n="help-def-header">Key Terms Defined</span>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </div>
-                        <div class="accordion-content">
-                            <p id="help-def-indican-p"><strong data-i18n="help-def-indican-strong">Indigo Water
-                                    Volume:</strong> <span data-i18n="help-def-indican-text">The volume of extracted
-                                    indigo water to be precipitated with red lime.</span></p>
-                            <p id="help-def-multiplier-p"><strong data-i18n="help-def-multiplier-strong">Red Lime Water
-                                    Amount:</strong> <span data-i18n="help-def-multiplier-text">The amount of red lime
-                                    water (in grams) used per liter of indigo water.</span></p>
-                            <p id="help-def-limered-p"><strong data-i18n="help-def-limered-strong">Lime Red
-                                    Use:</strong> <span data-i18n="help-def-limered-text">The calculated quantity of
-                                    lime substance required to neutralize, precipitate, or process the target solution
-                                    based on the indigo water volume.</span></p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- Right Side: Results & History -->
-            <div class="dashboard-right" style="display: flex; flex-direction: column; gap: 2rem;">
-                <!-- Result Display Card -->
-                <section class="card result-card" aria-labelledby="result-card-title">
-                    <h2 id="result-card-title" class="card-title">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <polyline points="12 6 12 12 16 14"></polyline>
-                        </svg>
-                        <span data-i18n="result-title">Calculation Result</span>
-                    </h2>
-
-                    <div class="result-container">
-                        <span class="result-label" data-i18n="result-label">Lime Red Use</span>
-                        <div id="output-value" class="result-value">270.0</div>
-                        <span class="result-unit" data-i18n="result-unit">Units Required (Grams)</span>
-
-                        <!-- Gauge/Progress Bar -->
-                        <div class="gauge-container">
-                            <div id="gauge-fill" class="gauge-fill" style="width: 54%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="action-buttons">
-                        <button type="button" id="btn-save-log" class="btn btn-primary">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                                <polyline points="7 3 7 8 15 8"></polyline>
-                            </svg>
-                            <span data-i18n="save-log">Save to Log</span>
+                    <!-- Export Actions (Visible only when history is not empty) -->
+                    <div id="history-actions" style="display: flex; gap: 0.5rem;">
+                        <button type="button" id="btn-export-csv" class="btn btn-secondary"
+                            style="padding: 0.4rem 0.75rem; font-size: 0.8rem;" title="Download logs as CSV"
+                            aria-label="Download logs as CSV">
+                            <span data-i18n="export-csv">Export CSV</span>
+                        </button>
+                        <button type="button" id="btn-clear-history" class="btn btn-secondary"
+                            style="padding: 0.4rem 0.75rem; font-size: 0.8rem; border-color: rgba(239, 68, 68, 0.2); color: #ef4444;"
+                            title="Clear all calculations" aria-label="Clear all calculations">
+                            <span data-i18n="clear-history">Clear All</span>
                         </button>
                     </div>
-                </section>
+                </div>
 
-                <!-- History Log Card -->
-                <section class="card history-section" aria-labelledby="history-card-title">
-                    <div class="history-header">
-                        <h2 id="history-card-title" class="card-title"
-                            style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10 9 9 9 8 9"></polyline>
-                            </svg>
-                            <span data-i18n="history-title">Calculation Log</span>
-                        </h2>
+                <!-- History Table / Empty State -->
+                <div class="history-table-container">
+                    <table id="table-history">
+                        <thead>
+                            <tr>
+                                <th data-i18n="th-time">Time</th>
+                                <th data-i18n="th-indican">Indigo Water (L)</th>
+                                <th data-i18n="th-multiplier">Red Lime Water (g)</th>
+                                <th data-i18n="th-limered">Lime Red (g)</th>
+                                <th style="width: 50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-history">
+                            <!-- Populated dynamically by app.js -->
+                        </tbody>
+                    </table>
 
-                        <!-- Export Actions (Visible only when history is not empty) -->
-                        <div id="history-actions" style="display: flex; gap: 0.5rem;">
-                            <button type="button" id="btn-export-csv" class="btn btn-secondary"
-                                style="padding: 0.4rem 0.75rem; font-size: 0.8rem;" title="Download logs as CSV"
-                                aria-label="Download logs as CSV">
-                                <span data-i18n="export-csv">Export CSV</span>
-                            </button>
-                            <button type="button" id="btn-clear-history" class="btn btn-secondary"
-                                style="padding: 0.4rem 0.75rem; font-size: 0.8rem; border-color: rgba(239, 68, 68, 0.2); color: #ef4444;"
-                                title="Clear all calculations" aria-label="Clear all calculations">
-                                <span data-i18n="clear-history">Clear All</span>
-                            </button>
-                        </div>
+                    <div id="history-empty-state" class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.008 1.24l.885 1.77a2.25 2.25 0 0 0 2.007 1.24h1.98a2.25 2.25 0 0 0 2.007-1.24l.885-1.77a2.25 2.25 0 0 1 2.007-1.24h3.86m-18 0h18M2.25 13.5l-1.062 4.248A2.25 2.25 0 0 0 3.39 20.3h17.22a2.25 2.25 0 0 0 2.201-2.552L21.75 13.5m-18 0V9A2.25 2.25 0 0 1 5.25 6.75h13.5A2.25 2.25 0 0 1 21 9v4.5m-18 0V6M21 12.5V6" />
+                        </svg>
+                        <p data-i18n="empty-title">No saved calculations yet.</p>
+                        <p style="font-size: 0.75rem;" data-i18n="empty-desc">Adjust parameters and click "Save to
+                            Log" to store records.</p>
                     </div>
-
-                    <!-- History Table / Empty State -->
-                    <div class="history-table-container">
-                        <table id="table-history">
-                            <thead>
-                                <tr>
-                                    <th data-i18n="th-time">Time</th>
-                                    <th data-i18n="th-indican">Indigo Water (L)</th>
-                                    <th data-i18n="th-multiplier">Red Lime Water (g)</th>
-                                    <th data-i18n="th-limered">Lime Red (g)</th>
-                                    <th style="width: 50px;"></th>
-                                </tr>
-                            </thead>
-                            <tbody id="tbody-history">
-                                <!-- Populated dynamically by app.js -->
-                            </tbody>
-                        </table>
-
-                        <div id="history-empty-state" class="empty-state">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke="currentColor" stroke-width="1.5">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M2.25 13.5h3.86a2.25 2.25 0 0 1 2.008 1.24l.885 1.77a2.25 2.25 0 0 0 2.007 1.24h1.98a2.25 2.25 0 0 0 2.007-1.24l.885-1.77a2.25 2.25 0 0 1 2.007-1.24h3.86m-18 0h18M2.25 13.5l-1.062 4.248A2.25 2.25 0 0 0 3.39 20.3h17.22a2.25 2.25 0 0 0 2.201-2.552L21.75 13.5m-18 0V9A2.25 2.25 0 0 1 5.25 6.75h13.5A2.25 2.25 0 0 1 21 9v4.5m-18 0V6M21 12.5V6" />
-                            </svg>
-                            <p data-i18n="empty-title">No saved calculations yet.</p>
-                            <p style="font-size: 0.75rem;" data-i18n="empty-desc">Adjust parameters and click "Save to
-                                Log" to store records.</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
+                </div>
+            </section>
         </main>
 
         <!-- Footer -->

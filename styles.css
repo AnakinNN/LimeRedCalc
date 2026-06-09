@@ -188,9 +188,34 @@ header {
     gap: 2rem;
 }
 
+.parameters-card {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.result-card {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.help-card {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.history-section {
+    grid-column: 2;
+    grid-row: 2;
+}
+
 @media (max-width: 900px) {
     .dashboard-grid {
         grid-template-columns: 1fr;
+    }
+
+    .parameters-card, .result-card, .help-card, .history-section {
+        grid-column: auto;
+        grid-row: auto;
     }
 }
 
